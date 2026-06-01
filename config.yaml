@@ -1,0 +1,26 @@
+# 疲劳指数计算配置
+workload_weights:
+  surgery: 3.0      # 手术台次权重
+  outpatient: 1.0   # 门诊人次权重
+  inpatient: 1.5    # 住院分管患者权重
+  emergency: 2.0    # 急诊人次权重
+
+time_decay:
+  day_1: 1.0    # 今天（权重1.0）
+  day_2: 0.9    # 昨天
+  day_3: 0.8    # 前天
+  day_4: 0.7
+  day_5: 0.6
+  day_6: 0.4
+  day_7: 0.2    # 7天前
+
+fatigue_factors:
+  continuous_shift_penalty: 15.0  # 每连续一天加的疲劳值
+  night_shift_penalty: 10.0       # 每次夜班额外疲劳
+  special_case_penalty: 5.0       # 每个特殊病例
+  overtime_penalty: 2.0           # 每小时加班
+
+thresholds:
+  low: 30    # 低风险阈值
+  medium: 50  # 中风险阈值
+  high: 70   # 高风险阈值
